@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Zestaw startowy Playwright po polsku: mała aplikacja, zadania i rozwiązania",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"

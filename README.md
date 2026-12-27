@@ -139,3 +139,7 @@ Jeśli wyślesz własną kopię na GitHub, plik `.github/workflows/tests.yml` ur
 - [Setki testów, zero sensu - pułapka AI w Playwrightcie](https://rwasik.pl/setki-testow-zero-sensu-pulapka-ai-w-playwrightcie)
 - [Mini-kurs Playwright + AI](https://playwright.rwasik.pl)
 - [Dokumentacja Playwrighta](https://playwright.dev/docs/intro) (po angielsku)
+
+## Licencja
+
+[MIT](LICENSE). Możesz używać tego zestawu, zmieniać go i udostępniać, także komercyjnie. Zachowaj plik z licencją i informację o autorze.
