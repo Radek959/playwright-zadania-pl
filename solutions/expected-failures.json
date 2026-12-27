@@ -1,0 +1,18 @@
+{
+  "1-orders": {
+    "test": "anulowane zamówienie nie trafia na listę do wysłania",
+    "reason": "Z-104, Lublin"
+  },
+  "2-tickets": {
+    "test": "zamyka pilne zgłoszenia i zostawia zwykłe",
+    "reason": "Received string:    \"Nowy monitor"
+  },
+  "3-booking": {
+    "test": "odrzuca pole \"Liczba osób\" z wartością \"13\"",
+    "reason": "Received: \"\""
+  },
+  "4-cart": {
+    "test": "znowu dolicza dostawę po zejściu poniżej 300 pkt",
+    "reason": "\"Dostawa: 0 pkt\""
+  }
+}
