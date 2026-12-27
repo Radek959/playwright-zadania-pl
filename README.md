@@ -6,7 +6,7 @@ Aplikacja i wszystkie dane są wymyślone. Po instalacji całość działa na Tw
 
 ## Czego potrzebujesz
 
-- [Node.js](https://nodejs.org/) w wersji 22 lub 24. Sprawdzisz ją poleceniem `node --version`.
+- [Node.js](https://nodejs.org/) w wersji 22 lub nowszej. Zestaw jest sprawdzony na 22 i 24. Swoją wersję sprawdzisz poleceniem `node --version`.
 - Edytora kodu, na przykład [Visual Studio Code](https://code.visualstudio.com/).
 - Podstaw pracy z terminalem: otwarcie folderu i uruchomienie polecenia.
 
