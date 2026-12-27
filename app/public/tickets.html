@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zgłoszenia do działu pomocy</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/tickets.js"></script>
+  </head>
+  <body>
+    <nav><a href="/">Wszystkie aplikacje</a></nav>
+    <main>
+      <h1>Zgłoszenia do działu pomocy</h1>
+      <p role="status"></p>
+      <h2 id="open" tabindex="-1">Otwarte</h2>
+      <ul role="list" aria-labelledby="open" data-open></ul>
+      <h2 id="closed">Zamknięte</h2>
+      <ul role="list" aria-labelledby="closed" data-closed></ul>
+    </main>
+    <footer>
+      <p data-version></p>
+      <p>Aplikacja do ćwiczeń. Wszystkie dane są wymyślone.</p>
+    </footer>
+  </body>
+</html>
