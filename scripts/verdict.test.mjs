@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { readReport } from './playwright.mjs';
+import { listTasks, readReport } from './playwright.mjs';
 import { findProblems, judgeBrokenRun, judgeCorrectRun } from './verdict.mjs';
 
 const run = (...tests) => ({
@@ -50,4 +53,15 @@ test('tells a reader what the result means', () => {
   assert.equal(judgeCorrectRun(passed), undefined);
   assert.match(judgeBrokenRun(passed).text, /niczego nie wykrywa/);
   assert.equal(judgeBrokenRun(run(['a', 'unexpected', reason])).isGood, true);
+});
+
+test('lists only folders of tasks', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'tasks-'));
+  try {
+    for (const name of ['2-second', '1-first', 'notes']) mkdirSync(join(folder, name));
+    for (const name of ['.DS_Store', '3-file']) writeFileSync(join(folder, name), '');
+    assert.deepEqual(listTasks(folder), ['1-first', '2-second']);
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
 });

@@ -14,9 +14,16 @@ export function stop(message) {
   process.exit(1);
 }
 
+/** Folders such as "1-orders". Other things, for example .DS_Store on macOS, are not tasks. */
+export const listTasks = (folder = join(root, 'tasks')) =>
+  readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && /^\d-/.test(entry.name))
+    .map(({ name }) => name)
+    .sort();
+
 /** Folder of the task given by its name or number: "orders" and "1" both give "1-orders". */
 export function readTask(command) {
-  const folders = readdirSync(join(root, 'tasks')).sort();
+  const folders = listTasks();
   const names = folders.map((folder) => folder.slice(2));
   const asked = process.argv[2];
   const folder = folders.find((one) => [one, one[0], one.slice(2)].includes(asked));

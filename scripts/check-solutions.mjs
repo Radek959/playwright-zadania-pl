@@ -1,14 +1,14 @@
 // npm run solutions: every solution passes on the correct app and fails on the broken one for the
 // reason written in solutions/expected-failures.json.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { root, runPlaywright, stop } from './playwright.mjs';
+import { listTasks, root, runPlaywright, stop } from './playwright.mjs';
 import { findProblems } from './verdict.mjs';
 
 const expected = JSON.parse(
   readFileSync(join(root, 'solutions', 'expected-failures.json'), 'utf8'),
 );
-const tasks = readdirSync(join(root, 'tasks')).sort();
+const tasks = listTasks();
 if (tasks.join() !== Object.keys(expected).join())
   stop('Lista zadań w solutions/expected-failures.json jest inna niż w folderze tasks.');
 
