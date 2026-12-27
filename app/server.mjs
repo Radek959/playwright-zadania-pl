@@ -25,7 +25,8 @@ function answer(response, status, type, body) {
 for (const version of versions) {
   const server = createServer(async (request, response) => {
     const path = request.url.split('?')[0];
-    if (path === '/version.js') return answer(response, 200, types['.js'], `export const hasBug = ${version.hasBug};\n`);
+    if (path === '/version.js')
+      return answer(response, 200, types['.js'], `export const hasBug = ${version.hasBug};\n`);
 
     // Only simple names such as /orders or /orders.js, so nothing outside public/ can be read.
     const [, name, extension = '.html'] = /^\/([a-z]*)(\.[a-z]+)?$/.exec(path) ?? [];
