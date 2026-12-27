@@ -17,7 +17,7 @@
     "solutions": "node scripts/check-solutions.mjs",
     "test:app": "playwright test --config=scripts/internal.config.ts --project=app",
     "test:scripts": "node --test scripts/verdict.test.mjs",
-    "types": "tsc",
+    "types": "tsc --project tsconfig.verify.json",
     "verify": "npm run types && npm run test:scripts && npm test && npm run test:app && npm run solutions"
   },
   "devDependencies": {
