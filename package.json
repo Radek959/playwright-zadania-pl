@@ -1,0 +1,28 @@
+{
+  "name": "playwright-starter-pl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zestaw startowy Playwright po polsku: mała aplikacja, zadania i rozwiązania",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "playwright test --project=example",
+    "task": "node scripts/run-task.mjs",
+    "check": "node scripts/check-task.mjs",
+    "ui": "playwright test --ui --project=example --project=tasks",
+    "report": "playwright show-report",
+    "app": "node app/server.mjs",
+    "solutions": "node scripts/check-solutions.mjs",
+    "test:app": "playwright test --config=scripts/internal.config.ts --project=app",
+    "test:scripts": "node --test scripts/verdict.test.mjs",
+    "types": "tsc",
+    "verify": "npm run types && npm run test:scripts && npm test && npm run test:app && npm run solutions"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}
