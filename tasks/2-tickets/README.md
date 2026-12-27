@@ -33,7 +33,7 @@ Otwieraj po jednej, od najmniejszej.
 <details>
 <summary>Podpowiedź 1</summary>
 
-Zamknij ręcznie pierwsze zgłoszenie i zobacz, które jest teraz pierwsze. Co się stało z numerami pozostałych?
+Zamknij ręcznie pierwsze zgłoszenie i zobacz, które jest teraz pierwsze. Które miejsca na liście zajmują teraz pozostałe?
 
 </details>
 

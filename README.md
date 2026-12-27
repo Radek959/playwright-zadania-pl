@@ -56,7 +56,7 @@ W każdym folderze są wymagania, podpowiedzi i plik na Twój test. Rozwiązania
 | Polecenie | Co robi |
 |---|---|
 | `npm test` | Uruchamia przykład z folderu `example` |
-| `npm run app` | Uruchamia aplikację, żeby obejrzeć ją w przeglądarce. Terminal poda dwa adresy, po jednym dla każdej wersji. Kończysz klawiszami Ctrl+C |
+| `npm run app` | Uruchamia aplikację, żeby obejrzeć ją w przeglądarce. Terminal poda dwa adresy, po jednym dla każdej wersji. Na stronie nie ma informacji o wersji. Kończysz klawiszami Ctrl+C |
 | `npm run task orders` | Uruchamia Twój test na poprawnej wersji aplikacji |
 | `npm run check orders` | Uruchamia Twój test na obu wersjach i mówi, czy wykrywa błąd |
 | `npm run ui` | Otwiera tryb UI. Widać w nim każdy krok testu i stan strony |
@@ -108,7 +108,9 @@ Polecenie `npm run check` uruchamia test dwa razy i kończy się jednym zdaniem:
 
 **Przeglądarka nie startuje na Linuksie i brakuje jej bibliotek.** Uruchom `npx playwright install --with-deps chromium`. Polecenie poprosi o hasło administratora.
 
-**`Port 3210 jest zajęty` albo `Port 3211 jest zajęty`.** Zamknij program, który używa tego portu. Najczęściej to drugie okno z `npm run app`.
+**`Port ... jest zajęty` albo `is already used`.** Aplikacja korzysta z portów 3210, 3211 i 3212. Zamknij program, który używa tego portu. Najczęściej to drugie okno z `npm run app`.
+
+**Testy widzą obcą stronę albo wynik nie ma sensu.** Gdy port 3210 zajmuje inny program, Playwright może uznać go za aplikację do ćwiczeń i wynik będzie mylący. Zamknij `npm run app`, a potem otwórz w przeglądarce http://127.0.0.1:3210. Strona nie powinna się otworzyć. Jeśli coś widać, zamknij program, który używa tego portu.
 
 **`strict mode violation`.** Lokalizator pasuje do kilku elementów. Zawęź go, na przykład do jednej listy albo do jednego tekstu.
 
@@ -137,5 +139,3 @@ Jeśli wyślesz własną kopię na GitHub, plik `.github/workflows/tests.yml` ur
 - [Setki testów, zero sensu - pułapka AI w Playwrightcie](https://rwasik.pl/setki-testow-zero-sensu-pulapka-ai-w-playwrightcie)
 - [Mini-kurs Playwright + AI](https://playwright.rwasik.pl)
 - [Dokumentacja Playwrighta](https://playwright.dev/docs/intro) (po angielsku)
-
-<!-- Miejsce na link do kolejnych zadań online. Dodaj go, gdy strona będzie publiczna. -->
