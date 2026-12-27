@@ -42,7 +42,7 @@ form.addEventListener('submit', (event) => {
   const wrong = Object.keys(rules).filter((id) => !check(id));
   status.textContent = wrong.length
     ? ''
-    : `Rezerwacja przyjęta. Liczba osób: ${document.getElementById('people').value.trim()}`;
+    : `Rezerwacja przyjęta. Liczba osób: ${Number(document.getElementById('people').value)}`;
   if (wrong.length) document.getElementById(wrong[0]).focus();
 });
 form.querySelector('button').disabled = false;

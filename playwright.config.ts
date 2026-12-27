@@ -1,14 +1,14 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Dwie wersje tej samej aplikacji: poprawna i z celowym błędem.
-// Drugą włącza polecenie "npm run check", więc nie musisz tu nic zmieniać.
-const correct = 'http://127.0.0.1:3210';
-const broken = 'http://127.0.0.1:3211';
+// Adres poprawnej wersji aplikacji. Polecenie "npm run check" uruchamia po kolei obie wersje,
+// zawsze pod drugim adresem. Nie musisz tu nic zmieniać.
+const isCheck = Boolean(process.env.APP_VERSION);
+const appUrl = isCheck ? 'http://127.0.0.1:3212' : 'http://127.0.0.1:3210';
 
 export default defineConfig({
   // Początek adresu. Dzięki niemu w teście wystarczy page.goto('/orders').
   use: {
-    baseURL: process.env.APP_VERSION === 'broken' ? broken : correct,
+    baseURL: appUrl,
     // Po nieudanym teście w raporcie jest ślad: każdy krok i stan strony.
     trace: 'retain-on-failure',
   },
@@ -16,8 +16,8 @@ export default defineConfig({
   // Playwright sam uruchamia aplikację przed testami i zamyka ją po testach.
   webServer: {
     command: 'node app/server.mjs',
-    url: `${correct}/version.js`,
-    reuseExistingServer: !process.env.CI,
+    url: `${appUrl}/version.js`,
+    reuseExistingServer: !process.env.CI && !isCheck,
   },
 
   // Lista wyników w terminalu i raport, który otwiera "npm run report".

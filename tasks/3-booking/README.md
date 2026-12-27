@@ -8,7 +8,7 @@ Twój plik: `booking.spec.ts` w tym folderze. Potrzebujesz w nim kilku testów. 
 
 - Puste pole "Imię i nazwisko" daje komunikat "Błąd: Wpisz imię i nazwisko".
 - Adres e-mail ma tekst przed znakiem @, a po nim domenę z kropką, na przykład example.com. Inna wartość daje komunikat "Błąd: Wpisz e-mail, na przykład anna@example.com".
-- "Liczba osób" to liczba całkowita od 1 do 12. Każda inna wartość daje komunikat "Błąd: Wpisz liczbę od 1 do 12".
+- "Liczba osób" to liczba całkowita od 1 do 12. Każda inna wartość daje komunikat "Błąd: Wpisz liczbę od 1 do 12". Zera na początku nie zmieniają liczby, więc 012 to poprawna wartość 12.
 - Komunikat jest połączony z polem, więc czytnik ekranu odczyta go razem z nazwą pola.
 - Poprawna rezerwacja kończy się tekstem "Rezerwacja przyjęta" i liczbą osób. Przy błędzie tego tekstu nie ma.
 

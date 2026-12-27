@@ -3,21 +3,34 @@ import { expect, test } from '@playwright/test';
 // Requirements from the tasks that the solutions do not check. The solutions check the rest, so a
 // reader can trust the correct version of the app.
 const broken = 'http://127.0.0.1:3211';
+const paths = ['/', '/orders', '/tickets', '/booking', '/cart'];
 
-test('every app opens without errors and shows its version', async ({ page }) => {
+test('every app opens without errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', ({ message }) => errors.push(message));
   page.on('response', (response) => {
     if (!response.ok()) errors.push(`${response.status()} ${response.url()}`);
   });
-  for (const path of ['/', '/orders', '/tickets', '/booking', '/cart']) {
-    await page.goto(path);
-    await expect(page.getByText('Wersja poprawna')).toBeVisible();
-    await expect(page.getByText('Wszystkie dane są wymyślone')).toBeVisible();
-    await page.goto(broken + path);
-    await expect(page.getByText('Wersja z celowym błędem')).toBeVisible();
-  }
+  for (const address of ['', broken])
+    for (const path of paths) {
+      await page.goto(address + path);
+      await expect(page.getByText('Wszystkie dane są wymyślone')).toBeVisible();
+    }
   expect(errors).toEqual([]);
+});
+
+test('both versions look the same until the bug shows', async ({ page, request }) => {
+  // Right after opening: "/orders" has no orders yet. Headers, title and all attributes count too.
+  const open = async (address: string) => {
+    const response = await page.goto(address);
+    const { date, ...headers } = (await response?.allHeaders()) ?? {};
+    return { headers, html: await page.content() };
+  };
+  for (const path of paths) expect(await open(broken + path), path).toEqual(await open(path));
+
+  // Proof that these were two versions. The word is only in the script, which no page shows.
+  expect(await (await request.get('/version.js')).text()).toContain('hasBug = false');
+  expect(await (await request.get(`${broken}/version.js`)).text()).toContain('hasBug = true');
 });
 
 test('the server gives only files from its folder', async ({ request }) => {
@@ -57,6 +70,10 @@ test('booking: rejects values that are not whole numbers, then accepts a correct
   await page.getByRole('button', { name: 'Zarezerwuj' }).click();
   await expect(page.getByRole('status')).toHaveText('Rezerwacja przyjęta. Liczba osób: 4');
   await expect(page.getByText('Błąd:')).toHaveCount(0);
+
+  await people.fill('012');
+  await page.getByRole('button', { name: 'Zarezerwuj' }).click();
+  await expect(page.getByRole('status')).toHaveText('Rezerwacja przyjęta. Liczba osób: 12');
 });
 
 test('cart: counts pieces and points, and is empty again at the end', async ({ page }) => {
